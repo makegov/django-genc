@@ -6,7 +6,9 @@ on:
     types: [published]
 
 jobs:
+  # Purpose: Builds a published release and uploads it to PyPI, refusing a tag that doesn't match the package version or a wheel carrying anything beyond the package.
   publish:
+    timeout-minutes: 30
     runs-on: ubuntu-latest
     environment: pypi
     permissions:
